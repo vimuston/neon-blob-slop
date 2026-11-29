@@ -1,0 +1,20 @@
+# Neon Blob Slop
+
+A physics toy and music machine in the browser. Jiggly neon blobs float on night water; each colour is an instrument, and together they play generated synthwave.
+
+**Play:** https://vimuston.github.io/neon-blob-slop/ (best on a phone, sound on)
+
+- **Slice:** two-finger swipe (desktop: Shift-drag or right-drag)
+- **Resize:** pinch a blob (desktop: scroll over it)
+- **Drag:** move blobs; push them together to glue and merge
+- **Position:** up/down is a DJ filter, left/right a trance gate
+- **Tools:** Blob, Freeze, Wave, Excite (effects), Gate (patterns), Ink (modes)
+- **Explore:** pinch or drag the water to zoom out over the ocean; ink open water to start another tune
+
+Built with three.js and the Web Audio API, with no build step. To run it locally:
+
+```
+python serve.py
+```
+
+then open http://localhost:47813.
