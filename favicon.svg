@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="water" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#0b2a3a"/>
+      <stop offset="1" stop-color="#020a14"/>
+    </radialGradient>
+    <radialGradient id="fill" cx="45%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#ff4fd8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7a1fff" stop-opacity="0.12"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#water)"/>
+  <!-- a squished, jiggling blob -->
+  <path id="b" d="M32 12c9.5 0 19 6.5 19.5 17.5S46 50.5 34.5 51.5 12.5 47 12 34.5 22.5 12 32 12z" fill="url(#fill)"/>
+  <path d="M32 12c9.5 0 19 6.5 19.5 17.5S46 50.5 34.5 51.5 12.5 47 12 34.5 22.5 12 32 12z" fill="none" stroke="#ff3fd0" stroke-width="5" filter="url(#glow)"/>
+  <path d="M32 12c9.5 0 19 6.5 19.5 17.5S46 50.5 34.5 51.5 12.5 47 12 34.5 22.5 12 32 12z" fill="none" stroke="#ffd6f6" stroke-width="2.2"/>
+  <path d="M22 26c2-5 6-7.5 10.5-8" fill="none" stroke="#9ff6ff" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+</svg>

@@ -204,6 +204,7 @@ document.querySelectorAll('#toolbar button').forEach((btn) => {
     modesEl.hidden = tool !== 'ink';
     const tips = {
       drag: 'Drag blobs together to glue them · drag the water to look around',
+      cut: 'Swipe across a blob to slice it',
       spawn: 'Pick a colour, then tap the water',
       freeze: 'Tap a blob to freeze it in place — tap again to thaw',
       wave: 'Tap a synth blob to change its waveform',
@@ -324,7 +325,7 @@ $('#start').addEventListener('pointerdown', (e) => {
   music.init();
   started = true;
   $('#start').classList.add('gone');
-  hint('Two-finger swipe slices · pinch to grow or shrink', 5);
+  hint('Pinch a blob to grow or shrink it · pinch the water to zoom out', 5);
 });
 
 // Phones only let audio start on "activation" gestures (finger lift, click, key) — a touch-down
@@ -366,9 +367,9 @@ function pickBlob(x, y) {
   return best;
 }
 
-// One finger: the selected tool. Two fingers: pinch a blob to grow/shrink it, or swipe both
-// fingers together to slice (the blade follows the point between them).
-// Mouse: wheel over a blob resizes it, shift-drag or right-drag slices.
+// One finger: the selected tool (Cut: swipe across blobs to slice). Two fingers: pinch a blob to
+// grow/shrink it, pinch the water to zoom, move both together to pan.
+// Mouse: wheel over a blob resizes it, wheel over the water zooms.
 const fingers = new Map(); // pointer id → {x, y}
 let pinchDir = 0, pinchDirT = 0;
 
@@ -461,8 +462,8 @@ canvas.addEventListener('pointerdown', (e) => {
     scr0: { x: e.clientX, y: e.clientY }, scr: { x: e.clientX, y: e.clientY }, cam0: { ...cam } };
 
   const hit = pickBlob(p.x, p.y);
-  // mouse: right-drag or shift-drag slices
-  if (e.pointerType === 'mouse' && (e.button === 2 || e.shiftKey)) { startCut(p); return; }
+  // Cut tool: swipe across blobs to slice them
+  if (tool === 'cut') { startCut(p); return; }
   if (tool === 'freeze' || tool === 'wave' || tool === 'excite' || tool === 'ink' || tool === 'gate') {
     // applied on release, so a two-finger gesture that starts on a blob doesn't also toggle it
     ptr.mode = 'tap'; ptr.blob = hit;
@@ -507,7 +508,7 @@ window.addEventListener('pointermove', (e) => {
       if (fingers.size < 2) break;
       const f = twoFingerInfo();
       if (ptr.mode === 'two?') {
-        // decide once: fingers spreading/closing = pinch, moving together = slice
+        // decide once: fingers spreading/closing = pinch (a blob, or the camera), moving together = pan
         const dd = Math.abs(f.d - ptr.d0), dm = Math.hypot(f.smx - ptr.s0.x, f.smy - ptr.s0.y);
         const pinchy = dd > 12 && dd > dm * 0.8;
         const tgt = pinchy ? pinchTarget(f) : null;
@@ -518,7 +519,8 @@ window.addEventListener('pointermove', (e) => {
           // pinching the water zooms the camera (and the pair of fingers pans it)
           ptr.mode = 'zoom'; ptr.d0 = f.d; ptr.z0 = cam.z; ptr.anchor = { x: f.mx, y: f.my };
         } else if (dm > 18) {
-          startCut(ptr.m0);
+          // two fingers moving together: pan the camera
+          ptr.mode = 'zoom'; ptr.d0 = f.d; ptr.z0 = cam.z; ptr.anchor = { x: f.mx, y: f.my };
         }
       }
       if (ptr.mode === 'zoom') {

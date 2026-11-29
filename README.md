@@ -4,12 +4,12 @@ A physics toy and music machine in the browser. Jiggly neon blobs float on night
 
 **Play:** https://vimuston.github.io/neon-blob-slop/ (best on a phone, sound on)
 
-- **Slice:** two-finger swipe (desktop: Shift-drag or right-drag)
+- **Slice:** pick Cut and swipe across a blob
 - **Resize:** pinch a blob (desktop: scroll over it)
 - **Drag:** move blobs; push them together to glue and merge
 - **Position:** up/down is a DJ filter, left/right a trance gate
-- **Tools:** Blob, Freeze, Wave, Excite (effects), Gate (patterns), Ink (modes)
-- **Explore:** pinch or drag the water to zoom out over the ocean; ink open water to start another tune
+- **Tools:** Blob, Cut, Drag, Freeze, Wave, Excite (effects), Gate (patterns), Ink (modes)
+- **Explore:** pinch the water to zoom, drag it (or move two fingers) to pan; ink open water to start another tune
 
 Built with three.js and the Web Audio API, with no build step. To run it locally:
 
