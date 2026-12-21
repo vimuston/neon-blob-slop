@@ -18,3 +18,7 @@ python serve.py
 ```
 
 then open http://localhost:47813.
+
+## License
+
+[MIT](LICENSE)
